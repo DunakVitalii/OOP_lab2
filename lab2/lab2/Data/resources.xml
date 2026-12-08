@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<DepartmentResources>
+	<Resource id="1" type="Електронний посібник" language="Українська" access="Відкритий">
+		<Title>Об'єктно-орієнтоване програмування на C#</Title>
+		<Annotation>Базовий курс з принципів ООП, патернів проєктування та розробки застосунків на платформі .NET.</Annotation>
+		<Author>
+			<FullName>Коваленко Олександр Петрович</FullName>
+			<Faculty>Факультет комп'ютерних наук та кібернетики</Faculty>
+			<Department>Кафедра програмування та програмної інженерії</Department>
+		</Author>
+		<PublicationDate>2025-09-01</PublicationDate>
+		<Url>https://edu.knu.ua/resources/oop-csharp</Url>
+	</Resource>
+
+	<Resource id="2" type="Методичні вказівки" language="Українська" access="Для студентів">
+		<Title>Обробка XML-документів за допомогою LINQ to XML, DOM та SAX</Title>
+		<Annotation>Практичні рекомендації до виконання лабораторної роботи з парсингу та XSLT-трансформації XML.</Annotation>
+		<Author>
+			<FullName>Мельник Ірина Василівна</FullName>
+			<Faculty>Факультет комп'ютерних наук та кібернетики</Faculty>
+			<Department>Кафедра інформаційних систем</Department>
+		</Author>
+		<PublicationDate>2026-02-15</PublicationDate>
+		<Url>https://edu.knu.ua/resources/xml-parsing</Url>
+	</Resource>
+
+	<Resource id="3" type="Наукова стаття" language="Англійська" access="Відкритий">
+		<Title>Cross-Platform Desktop Development with .NET MAUI</Title>
+		<Annotation>Аналіз архітектури та продуктивності кросплатформних інтерфейсів користувача в сучасних .NET застосунках.</Annotation>
+		<Author>
+			<FullName>Бондаренко Тарас Миколайович</FullName>
+			<Faculty>Факультет інформаційних технологій</Faculty>
+			<Department>Кафедра мережевих та інтернет-технологій</Department>
+		</Author>
+		<PublicationDate>2026-05-10</PublicationDate>
+		<Url>https://edu.knu.ua/resources/maui-architecture</Url>
+	</Resource>
+</DepartmentResources>

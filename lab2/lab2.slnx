@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="../ResourcesCatalogEngine/ResourcesCatalogEngine.csproj" />
+  <Project Path="lab2/lab2.csproj">
+    <Deploy Solution="Debug|*" />
+  </Project>
+</Solution>

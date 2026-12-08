@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+	<xs:element name="DepartmentResources">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="Resource" maxOccurs="unbounded" minOccurs="0">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="Title" type="xs:string" />
+							<xs:element name="Annotation" type="xs:string" />
+							<xs:element name="Author">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="FullName" type="xs:string" />
+										<xs:element name="Faculty" type="xs:string" />
+										<xs:element name="Department" type="xs:string" />
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="PublicationDate" type="xs:string" />
+							<xs:element name="Url" type="xs:string" />
+						</xs:sequence>
+						<xs:attribute name="id" type="xs:string" use="required" />
+						<xs:attribute name="type" type="xs:string" use="required" />
+						<xs:attribute name="language" type="xs:string" use="required" />
+						<xs:attribute name="access" type="xs:string" use="required" />
+					</xs:complexType>
+				</xs:element>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

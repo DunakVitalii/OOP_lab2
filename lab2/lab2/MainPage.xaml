@@ -1,0 +1,62 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:engine="clr-namespace:ResourcesCatalogEngine;assembly=ResourcesCatalogEngine"
+             xmlns:local="clr-namespace:ResourcesCatalogMaui"
+             x:Class="ResourcesCatalogMaui.MainPage"
+             x:DataType="local:MainViewModel"
+             Title="Інформаційні ресурси кафедри">
+
+    <Grid ColumnDefinitions="340,*" Padding="16" ColumnSpacing="16">
+
+        <ScrollView Grid.Column="0">
+            <VerticalStackLayout Spacing="8">
+                <Button Text="Відкрити XML-файл" Command="{Binding OpenCommand}" />
+                <Label Text="{Binding FilePath}" FontSize="12" LineBreakMode="MiddleTruncation" />
+
+                <Label Text="Спосіб обробки XML" FontAttributes="Bold" />
+                <Picker ItemsSource="{Binding Strategies}"
+                        ItemDisplayBinding="{Binding Name, x:DataType=engine:ISearchStrategy}"
+                        SelectedItem="{Binding SelectedStrategy}" />
+
+                <Label Text="Пошук" FontAttributes="Bold" />
+                <Entry Placeholder="Назва" Text="{Binding Name}" />
+                <Entry Placeholder="Автор" Text="{Binding Author}" />
+                <Entry Placeholder="Факультет" Text="{Binding Faculty}" />
+                <Entry Placeholder="Кафедра" Text="{Binding Department}" />
+                <Picker Title="Вид" ItemsSource="{Binding Types}" SelectedItem="{Binding SelectedType}" />
+                <Picker Title="Атрибут" ItemsSource="{Binding AttributeNames}" SelectedItem="{Binding SelectedAttribute}" />
+                <Picker Title="Значення атрибута" ItemsSource="{Binding AttributeValues}" SelectedItem="{Binding SelectedAttributeValue}" />
+
+                <Button Text="Знайти" Command="{Binding SearchCommand}" />
+                <Button Text="Clear" Command="{Binding ClearCommand}" />
+                <Button Text="Створити HTML" Command="{Binding HtmlCommand}" />
+                <Button Text="Вихід" Command="{Binding ExitCommand}" />
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <Grid Grid.Column="1" RowDefinitions="Auto,*" RowSpacing="8">
+            <Label Grid.Row="0" Text="{Binding Status}" FontAttributes="Bold" />
+            <CollectionView Grid.Row="1" ItemsSource="{Binding Results}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="engine:Resource">
+                        <Border Padding="10" Margin="0,0,0,8" Stroke="Gray" StrokeThickness="1">
+                            <VerticalStackLayout Spacing="2">
+                                <Label Text="{Binding Name}" FontAttributes="Bold" FontSize="16" />
+                                <Label Text="{Binding Id, StringFormat='ID: {0}'}" />
+                                <Label Text="{Binding Type, StringFormat='Вид: {0}'}" />
+                                <Label Text="{Binding Annotation}" />
+                                <Label Text="{Binding Author.FullName, StringFormat='Автор: {0}'}" />
+                                <Label Text="{Binding Author.Faculty, StringFormat='Факультет: {0}'}" />
+                                <Label Text="{Binding Author.Department, StringFormat='Кафедра: {0}'}" />
+                                <Label Text="{Binding Conditions, StringFormat='Умови: {0}'}" />
+                                <Label Text="{Binding Address, StringFormat='Адреса: {0}'}" />
+                                <Label Text="{Binding AttributesText, StringFormat='Атрибути: {0}'}" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </Grid>
+    </Grid>
+</ContentPage>
